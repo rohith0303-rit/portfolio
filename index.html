@@ -15,7 +15,7 @@
     <!-- Vanilla Tilt for 3D Card Hover Effects -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
         html {
             background-color: #030712;
             overflow-x: hidden;
@@ -28,16 +28,9 @@
             overflow-x: hidden;
             max-width: 100vw;
         }
-        .hero-name-font {
-            font-family: 'Orbitron', sans-serif;
-            letter-spacing: 0.08em;
-        }
-        .name-pop-gradient {
-            background: linear-gradient(120deg, #fde047 0%, #38bdf8 48%, #f472b6 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
+        .name-cyan-theme {
+            color: #67e8f9;
+            text-shadow: 0 0 24px rgba(56, 189, 248, 0.45), 0 0 48px rgba(103, 232, 249, 0.2);
         }
         #canvas-container {
             position: fixed;
@@ -109,7 +102,7 @@
     <!-- Navigation Bar -->
     <header class="fixed top-0 left-0 w-full z-50 bg-gray-950/75 backdrop-blur-md border-b border-gray-800/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-            <a href="#" class="hero-name-font name-pop-gradient text-base sm:text-lg font-extrabold tracking-wider shrink-0">ROHITH S</a>
+            <a href="#" class="name-cyan-theme text-lg sm:text-xl font-extrabold tracking-wider shrink-0">ROHITH S</a>
 
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
@@ -150,8 +143,8 @@
                 <!-- Round Glowing Profile Image -->
                 <img src="profile.jpeg" alt="Rohith S Profile" class="w-36 h-36 sm:w-48 sm:h-48 rounded-full profile-glow object-cover mx-auto mb-6">
 
-                <!-- Name with High-Contrast Pop Gradient & Sci-Fi AI Display Font -->
-                <h1 class="hero-name-font name-pop-gradient text-3xl sm:text-5xl md:text-6xl font-black mb-4 sm:mb-6">
+                <!-- Name in Glowing Cyan Resume Theme -->
+                <h1 class="name-cyan-theme text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-4 sm:mb-6">
                     ROHITH S
                 </h1>
 
