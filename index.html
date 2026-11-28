@@ -32,6 +32,13 @@
             font-family: 'Orbitron', sans-serif;
             letter-spacing: 0.08em;
         }
+        .name-pop-gradient {
+            background: linear-gradient(120deg, #fde047 0%, #38bdf8 48%, #f472b6 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
+        }
         #canvas-container {
             position: fixed;
             inset: 0;
@@ -102,7 +109,7 @@
     <!-- Navigation Bar -->
     <header class="fixed top-0 left-0 w-full z-50 bg-gray-950/75 backdrop-blur-md border-b border-gray-800/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-            <a href="#" class="hero-name-font text-base sm:text-lg font-extrabold tracking-wider gradient-text shrink-0">ROHITH S</a>
+            <a href="#" class="hero-name-font name-pop-gradient text-base sm:text-lg font-extrabold tracking-wider shrink-0">ROHITH S</a>
 
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
@@ -143,8 +150,8 @@
                 <!-- Round Glowing Profile Image -->
                 <img src="profile.jpeg" alt="Rohith S Profile" class="w-36 h-36 sm:w-48 sm:h-48 rounded-full profile-glow object-cover mx-auto mb-6">
 
-                <!-- Name with Sci-Fi AI Display Font -->
-                <h1 class="hero-name-font text-3xl sm:text-5xl md:text-6xl font-black mb-4 sm:mb-6 gradient-text">
+                <!-- Name with High-Contrast Pop Gradient & Sci-Fi AI Display Font -->
+                <h1 class="hero-name-font name-pop-gradient text-3xl sm:text-5xl md:text-6xl font-black mb-4 sm:mb-6">
                     ROHITH S
                 </h1>
 
@@ -338,6 +345,16 @@
                     </summary>
                     <p class="mt-3 sm:mt-4 text-gray-400 text-xs sm:text-base leading-relaxed">
                         Typically around 5 to 14 days for a focused v1—such as a responsive website, a document-backed chatbot, or a core automation workflow—and 2 to 4 weeks for more complex full-stack apps or multi-step AI systems. The exact timeline depends on scope, how quickly documents or API access are shared, and revision rounds, starting with a working core build early so you can test and give feedback.
+                    </p>
+                </details>
+
+                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
+                    <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
+                        <span>Will you help deploy it and handle revisions or post-launch support?</span>
+                        <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
+                    </summary>
+                    <p class="mt-3 sm:mt-4 text-gray-400 text-xs sm:text-base leading-relaxed">
+                        Yes. Every build includes structured feedback/revision rounds before handoff, clean environment setup, and help deploying to platforms like GitHub Pages, Vercel, or your server/cloud environment. If you need ongoing tweaks, new document indexing, or feature updates after launch, we can set up simple follow-up support as well.
                     </p>
                 </details>
             </div>
