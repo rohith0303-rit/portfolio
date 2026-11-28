@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth overflow-x-hidden">
+<html lang="en" class="scroll-smooth overflow-x-hidden bg-[#030712]">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,32 +16,41 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-        html, body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+        html {
             background-color: #030712;
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: transparent;
             color: #f3f4f6;
             overflow-x: hidden;
             max-width: 100vw;
         }
         #canvas-container {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
+            inset: 0;
+            width: 100vw;
             height: 100vh;
-            z-index: -1;
+            z-index: 0;
             pointer-events: none;
+            background-color: #030712;
+        }
+        main, section, footer {
+            position: relative;
+            z-index: 10;
         }
         .glass-card {
-            background: rgba(17, 24, 39, 0.65);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            background: rgba(17, 24, 39, 0.58);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
             min-width: 0;
         }
         .glass-card:hover {
-            border-color: rgba(56, 189, 248, 0.5);
-            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.15);
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.18);
         }
         .gradient-text {
             background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
@@ -53,26 +62,26 @@
         /* Glowing Accent Styles */
         .glow-btn {
             transition: all 0.3s ease-in-out;
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
         }
         .glow-btn:hover {
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.6), 0 0 40px rgba(129, 140, 248, 0.4);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.65), 0 0 40px rgba(129, 140, 248, 0.45);
             transform: translateY(-2px);
         }
         .glow-icon {
             transition: all 0.3s ease-in-out;
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
         }
         .glow-icon:hover {
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.7);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.75);
             color: #38bdf8;
             transform: translateY(-2px);
         }
 
         /* Profile Image Glow */
         .profile-glow {
-            border: 4px solid rgba(56, 189, 248, 0.35);
-            box-shadow: 0 0 35px rgba(56, 189, 248, 0.5);
+            border: 4px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.55);
             transition: all 0.4s ease-in-out;
         }
         .profile-glow:hover {
@@ -87,7 +96,7 @@
     <div id="canvas-container"></div>
 
     <!-- Navigation Bar -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-gray-950/80 backdrop-blur-md border-b border-gray-800/50">
+    <header class="fixed top-0 left-0 w-full z-50 bg-gray-950/75 backdrop-blur-md border-b border-gray-800/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
             <a href="#" class="text-lg sm:text-xl font-extrabold tracking-wider gradient-text shrink-0">ROHITH S</a>
 
@@ -118,245 +127,249 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-12 px-4 sm:px-6 relative">
-        <div class="w-full max-w-4xl mx-auto text-center z-10 flex flex-col items-center">
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-12 px-4 sm:px-6">
+            <div class="w-full max-w-4xl mx-auto text-center flex flex-col items-center">
 
-            <span class="px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-widest bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-6 sm:mb-8 inline-block">
-                AI &amp; Full-Stack Developer
-            </span>
+                <span class="px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-widest bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-6 sm:mb-8 inline-block">
+                    AI &amp; Full-Stack Developer
+                </span>
 
-            <!-- Round Glowing Profile Image -->
-            <img src="profile.jpeg" alt="Rohith S Profile" class="w-36 h-36 sm:w-48 sm:h-48 rounded-full profile-glow object-cover mx-auto mb-6">
+                <!-- Round Glowing Profile Image -->
+                <img src="profile.jpeg" alt="Rohith S Profile" class="w-36 h-36 sm:w-48 sm:h-48 rounded-full profile-glow object-cover mx-auto mb-6">
 
-            <!-- Name with Gradient -->
-            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-4 sm:mb-6 gradient-text">
-                ROHITH S
-            </h1>
+                <!-- Name with Gradient -->
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-4 sm:mb-6 gradient-text">
+                    ROHITH S
+                </h1>
 
-            <p class="text-sm sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-1">
-                Third-year ECE undergraduate at Rajalakshmi Institute of Technology and AI/Full-Stack Developer building RAG pipelines, MCP tool servers, autonomous CLI agents, and backend automation workflows.
-            </p>
+                <p class="text-sm sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-1">
+                    Third-year ECE undergraduate at Rajalakshmi Institute of Technology and AI/Full-Stack Developer building RAG pipelines, MCP tool servers, autonomous CLI agents, and backend automation workflows.
+                </p>
 
-            <!-- Hero Action Buttons & Social Links -->
-            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-none mx-auto">
-                <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 sm:px-8 sm:py-4 rounded-full bg-cyan-500 text-gray-950 font-bold hover:bg-cyan-400 transition-all shadow-xl shadow-cyan-500/25 text-center">
-                    Explore Projects
-                </a>
-
-                <!-- Glowing Resume Button -->
-                <a href="https://drive.google.com/file/d/1Hxv281HloIdPugPFM8GWonR2SQ2DLSqs/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto glow-btn px-7 py-3.5 sm:px-8 sm:py-4 rounded-full border border-cyan-400/50 bg-gray-900/80 text-cyan-300 font-semibold flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-file-arrow-down"></i> Resume
-                </a>
-
-                <!-- Social Icons Row (stays centered on mobile) -->
-                <div class="flex items-center justify-center gap-4 pt-1 sm:pt-0">
-                    <a href="https://linkedin.com/in/rohith-s2006" target="_blank" rel="noopener noreferrer" class="glow-icon w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-cyan-400/50 bg-gray-900/80 text-gray-300 flex items-center justify-center text-lg sm:text-xl" title="LinkedIn" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
+                <!-- Hero Action Buttons & Social Links -->
+                <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-none mx-auto">
+                    <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 sm:px-8 sm:py-4 rounded-full bg-cyan-500 text-gray-950 font-bold hover:bg-cyan-400 transition-all shadow-xl shadow-cyan-500/25 text-center">
+                        Explore Projects
                     </a>
 
-                    <a href="https://github.com/rohith0303-rit" target="_blank" rel="noopener noreferrer" class="glow-icon w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-cyan-400/50 bg-gray-900/80 text-gray-300 flex items-center justify-center text-lg sm:text-xl" title="GitHub" aria-label="GitHub">
-                        <i class="fa-brands fa-github"></i>
+                    <!-- Updated Glowing Resume Button -->
+                    <a href="https://drive.google.com/file/d/1Hxv281HloIdPugPFM8GWonR2SQ2DLSqs/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto glow-btn px-7 py-3.5 sm:px-8 sm:py-4 rounded-full border border-cyan-400/50 bg-gray-900/80 text-cyan-300 font-semibold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-arrow-down"></i> Resume
+                    </a>
+
+                    <!-- Social Icons Row -->
+                    <div class="flex items-center justify-center gap-4 pt-1 sm:pt-0">
+                        <a href="https://linkedin.com/in/rohith-s2006" target="_blank" rel="noopener noreferrer" class="glow-icon w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-cyan-400/50 bg-gray-900/80 text-gray-300 flex items-center justify-center text-lg sm:text-xl" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://github.com/rohith0303-rit" target="_blank" rel="noopener noreferrer" class="glow-icon w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-cyan-400/50 bg-gray-900/80 text-gray-300 flex items-center justify-center text-lg sm:text-xl" title="GitHub" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="text-center mb-10 sm:mb-16">
+                <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Get To Know Me</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">About Me</h2>
+            </div>
+            <div class="glass-card p-5 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-start md:items-center">
+                <div class="md:col-span-2 space-y-4 sm:space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base md:text-lg text-left">
+                    <p>
+                        I am a third-year <strong class="text-cyan-400">Bachelor of Engineering in Electronics and Communication Engineering</strong> student at <strong class="text-indigo-400">Rajalakshmi Institute of Technology</strong> (2024–2028) and an AI/Full-Stack Developer experienced in building RAG pipelines, MCP tool servers, autonomous CLI agents, and backend automation workflows.
+                    </p>
+                    <p>
+                        Proficient in Python, JavaScript, FastAPI, LangChain, FAISS, React, and Node.js, with strong fundamentals in data structures, algorithms, object-oriented programming, databases, and operating systems.
+                    </p>
+                </div>
+                <div class="space-y-4 bg-gray-900/60 p-4 sm:p-6 rounded-2xl border border-gray-800 w-full">
+                    <h3 class="text-lg sm:text-xl font-bold text-cyan-400">Skills Summary</h3>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Python</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">C++</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">JavaScript</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">SQL</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">React.js</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Next.js</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Node.js</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Express.js</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">FastAPI</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">LangChain</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">FAISS</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">RAG &amp; MCP Servers</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">MySQL / MongoDB</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">Supabase</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">Tailwind / Bootstrap</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">Git / GitHub Actions</span>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">Vercel / Postman</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience & Education -->
+        <section id="experience" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="text-center mb-10 sm:mb-16">
+                <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Career &amp; Academics</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Internships &amp; Education</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Internship 1: Illuminati Fragrances -->
+                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-between" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="text-cyan-400 text-2xl sm:text-3xl"><i class="fa-solid fa-robot"></i></div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">3 Months Internship</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-1 break-words">AI-ML Data Engineer Intern</h3>
+                        <p class="text-xs sm:text-sm text-indigo-300 font-semibold mb-4">Illuminati Fragrances • November 2026</p>
+                        <ul class="space-y-2.5 text-gray-400 leading-relaxed text-xs sm:text-sm list-disc pl-4 sm:pl-5 mb-6">
+                            <li>Selected for a 3-month AI-ML Data Engineering internship building production retrieval systems, codebase intelligence workflows, and automated data pipelines.</li>
+                            <li>Architected FastAPI, LangChain, FAISS, and Groq pipelines with chunking and guardrail optimization during technical selection.</li>
+                        </ul>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1aH6bNtHzRSGGMKf6pcVs4xlc2qAlijje/view" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-cyan-500/40 text-cyan-300 text-xs sm:text-sm font-semibold hover:bg-cyan-500 hover:text-gray-950 transition-all">
+                        <i class="fa-solid fa-file-contract"></i> View Offer Letter
                     </a>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div class="text-center mb-10 sm:mb-16">
-            <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Get To Know Me</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold">About Me</h2>
-        </div>
-        <div class="glass-card p-5 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-start md:items-center">
-            <div class="md:col-span-2 space-y-4 sm:space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base md:text-lg text-left">
-                <p>
-                    I am a third-year <strong class="text-cyan-400">Bachelor of Engineering in Electronics and Communication Engineering</strong> student at <strong class="text-indigo-400">Rajalakshmi Institute of Technology</strong> (2024–2028) and an AI/Full-Stack Developer experienced in building RAG pipelines, MCP tool servers, autonomous CLI agents, and backend automation workflows.
-                </p>
-                <p>
-                    Proficient in Python, JavaScript, FastAPI, LangChain, FAISS, React, and Node.js, with strong fundamentals in data structures, algorithms, object-oriented programming, databases, and operating systems.
-                </p>
-            </div>
-            <div class="space-y-4 bg-gray-900/60 p-4 sm:p-6 rounded-2xl border border-gray-800 w-full">
-                <h3 class="text-lg sm:text-xl font-bold text-cyan-400">Skills Summary</h3>
-                <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Python</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">C++</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">JavaScript</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">SQL</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">React.js</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Next.js</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Node.js</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Express.js</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">FastAPI</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">LangChain</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">FAISS</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">RAG &amp; MCP Servers</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">MySQL / MongoDB</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">Supabase</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">Tailwind / Bootstrap</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">Git / GitHub Actions</span>
-                    <span class="px-2.5 sm:px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20">Vercel / Postman</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Work Experience & Education -->
-    <section id="experience" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div class="text-center mb-10 sm:mb-16">
-            <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Career &amp; Academics</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold">Internships &amp; Education</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            <!-- Internship 1: Illuminati Fragrances -->
-            <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-between" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div class="text-cyan-400 text-2xl sm:text-3xl"><i class="fa-solid fa-robot"></i></div>
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">3 Months Internship</span>
+                <!-- Internship 2: Thiranex EduTech LLP -->
+                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-between" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="text-indigo-400 text-2xl sm:text-3xl"><i class="fa-solid fa-layer-group"></i></div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">04 Nov 2026 – 03 Dec 2026</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-1 break-words">Full Stack Development Intern</h3>
+                        <p class="text-xs sm:text-sm text-indigo-300 font-semibold mb-4">Thiranex EduTech LLP • Remote / Project-Based</p>
+                        <ul class="space-y-2.5 text-gray-400 leading-relaxed text-xs sm:text-sm list-disc pl-4 sm:pl-5 mb-6">
+                            <li>Engineered responsive full-stack web applications and interactive 3D-animated frontend interfaces under industry mentorship (Intern ID: THX-NOV0426-098).</li>
+                            <li>Delivered production-ready project milestones integrating modern UI/UX patterns, REST APIs, and cloud deployments.</li>
+                        </ul>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-bold mb-1 break-words">AI-ML Data Engineer Intern</h3>
-                    <p class="text-xs sm:text-sm text-indigo-300 font-semibold mb-4">Illuminati Fragrances • November 2026</p>
-                    <ul class="space-y-2.5 text-gray-400 leading-relaxed text-xs sm:text-sm list-disc pl-4 sm:pl-5 mb-6">
-                        <li>Selected for a 3-month AI-ML Data Engineering internship building production retrieval systems, codebase intelligence workflows, and automated data pipelines.</li>
-                        <li>Architected FastAPI, LangChain, FAISS, and Groq pipelines with chunking and guardrail optimization during technical selection.</li>
+                    <a href="https://drive.google.com/file/d/1njYR0hRD9nLrbBEwAij9LBeWgCI9o3TG/view" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-indigo-500/40 text-indigo-300 text-xs sm:text-sm font-semibold hover:bg-indigo-500 hover:text-gray-950 transition-all">
+                        <i class="fa-solid fa-file-contract"></i> View Offer Letter
+                    </a>
+                </div>
+
+                <!-- Internship 3: CodSoft -->
+                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="text-cyan-400 text-2xl sm:text-3xl"><i class="fa-solid fa-code"></i></div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">July 2025 – August 2025</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-1 break-words">Web Development Intern</h3>
+                    <p class="text-xs sm:text-sm text-indigo-300 font-semibold mb-4">CodSoft • Virtual (Chennai, India)</p>
+                    <ul class="space-y-2.5 text-gray-400 leading-relaxed text-xs sm:text-sm list-disc pl-4 sm:pl-5">
+                        <li>Engaged in a 4-week virtual engineering internship focused on developing responsive web user interfaces and dynamic frontend components.</li>
+                        <li>Built and delivered web projects adhering to clean code standards, cross-browser compatibility, and modular component structures.</li>
                     </ul>
                 </div>
-                <a href="https://drive.google.com/file/d/1aH6bNtHzRSGGMKf6pcVs4xlc2qAlijje/view" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-cyan-500/40 text-cyan-300 text-xs sm:text-sm font-semibold hover:bg-cyan-500 hover:text-gray-950 transition-all">
-                    <i class="fa-solid fa-file-contract"></i> View Offer Letter
-                </a>
-            </div>
 
-            <!-- Internship 2: Thiranex EduTech LLP -->
-            <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-between" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                <div>
+                <!-- Education: Rajalakshmi Institute of Technology -->
+                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl" data-tilt data-tilt-max="5" data-tilt-speed="400">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div class="text-indigo-400 text-2xl sm:text-3xl"><i class="fa-solid fa-layer-group"></i></div>
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">04 Nov 2026 – 03 Dec 2026</span>
+                        <div class="text-purple-400 text-2xl sm:text-3xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/20">2024 – 2028</span>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-bold mb-1 break-words">Full Stack Development Intern</h3>
-                    <p class="text-xs sm:text-sm text-indigo-300 font-semibold mb-4">Thiranex EduTech LLP • Remote / Project-Based</p>
-                    <ul class="space-y-2.5 text-gray-400 leading-relaxed text-xs sm:text-sm list-disc pl-4 sm:pl-5 mb-6">
-                        <li>Engineered responsive full-stack web applications and interactive 3D-animated frontend interfaces under industry mentorship (Intern ID: THX-NOV0426-098).</li>
-                        <li>Delivered production-ready project milestones integrating modern UI/UX patterns, REST APIs, and cloud deployments.</li>
-                    </ul>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-1 break-words">B.E. in Electronics &amp; Communication</h3>
+                    <p class="text-xs sm:text-sm text-purple-300 font-semibold mb-4">Rajalakshmi Institute of Technology • Chennai, India</p>
+                    <p class="text-gray-400 leading-relaxed text-xs sm:text-sm">
+                        Third-Year Undergraduate pursuing Electronics and Communication Engineering with strong foundations in Data Structures &amp; Algorithms, OOP, DBMS, and Operating Systems.
+                    </p>
                 </div>
-                <a href="https://drive.google.com/file/d/1njYR0hRD9nLrbBEwAij9LBeWgCI9o3TG/view" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-indigo-500/40 text-indigo-300 text-xs sm:text-sm font-semibold hover:bg-indigo-500 hover:text-gray-950 transition-all">
-                    <i class="fa-solid fa-file-contract"></i> View Offer Letter
-                </a>
             </div>
+        </section>
 
-            <!-- Internship 3: CodSoft -->
-            <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div class="text-cyan-400 text-2xl sm:text-3xl"><i class="fa-solid fa-code"></i></div>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">July 2025 – August 2025</span>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-bold mb-1 break-words">Web Development Intern</h3>
-                <p class="text-xs sm:text-sm text-indigo-300 font-semibold mb-4">CodSoft • Virtual (Chennai, India)</p>
-                <ul class="space-y-2.5 text-gray-400 leading-relaxed text-xs sm:text-sm list-disc pl-4 sm:pl-5">
-                    <li>Engaged in a 4-week virtual engineering internship focused on developing responsive web user interfaces and dynamic frontend components.</li>
-                    <li>Built and delivered web projects adhering to clean code standards, cross-browser compatibility, and modular component structures.</li>
-                </ul>
+        <!-- Projects Section -->
+        <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-10 sm:mb-16">
+                <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Portfolio</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Projects</h2>
             </div>
-
-            <!-- Education: Rajalakshmi Institute of Technology -->
-            <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div class="text-purple-400 text-2xl sm:text-3xl"><i class="fa-solid fa-graduation-cap"></i></div>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/20">2024 – 2028</span>
+            <div id="project-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <div class="glass-card p-6 sm:p-8 rounded-2xl sm:rounded-3xl animate-pulse text-center py-16 sm:py-20 text-gray-500 col-span-full">
+                    Loading projects...
                 </div>
-                <h3 class="text-xl sm:text-2xl font-bold mb-1 break-words">B.E. in Electronics &amp; Communication</h3>
-                <p class="text-xs sm:text-sm text-purple-300 font-semibold mb-4">Rajalakshmi Institute of Technology • Chennai, India</p>
-                <p class="text-gray-400 leading-relaxed text-xs sm:text-sm">
-                    Third-Year Undergraduate pursuing Electronics and Communication Engineering with strong foundations in Data Structures &amp; Algorithms, OOP, DBMS, and Operating Systems.
-                </p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div class="text-center mb-10 sm:mb-16">
-            <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Portfolio</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold">Projects</h2>
-        </div>
-        <div id="project-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            <div class="glass-card p-6 sm:p-8 rounded-2xl sm:rounded-3xl animate-pulse text-center py-16 sm:py-20 text-gray-500 col-span-full">
-                Loading projects...
+        <!-- FAQ / Interactive Question Box -->
+        <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto">
+            <div class="text-center mb-10 sm:mb-16">
+                <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Inquiries</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Frequently Asked Questions</h2>
             </div>
-        </div>
-    </section>
+            <div class="space-y-4">
+                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
+                    <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
+                        <span>Can you build a custom chatbot (like a support bot or document/PDF assistant) for my business or website?</span>
+                        <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
+                    </summary>
+                    <p class="mt-3 sm:mt-4 text-gray-400 text-xs sm:text-base leading-relaxed">
+                        Yes, definitely. I build custom chatbots for websites, internal teams, and customer support—including document/PDF Q&amp;A assistants grounded in your own files, HR/policy or product help desks, and workflow assistants connected to your tools or APIs. I focus on keeping answers accurate to your actual documents, handling out-of-scope questions cleanly instead of fabricating answers, and integrating smoothly into your web app or backend.
+                    </p>
+                </details>
 
-    <!-- FAQ / Interactive Question Box -->
-    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto">
-        <div class="text-center mb-10 sm:mb-16">
-            <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Inquiries</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold">Frequently Asked Questions</h2>
-        </div>
-        <div class="space-y-4">
-            <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
-                <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
-                    <span>What kind of roles and internships are you looking for?</span>
-                    <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
-                </summary>
-                <p class="mt-3 sm:mt-4 text-gray-400 text-xs sm:text-base leading-relaxed">
-                    I am open to software engineering, AI/LLM systems, and full-stack web development internships or project collaborations across Chennai, remote setups, and tech teams.
-                </p>
-            </details>
-            <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
-                <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
-                    <span>What technologies and AI workflows do you build with?</span>
-                    <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
-                </summary>
-                <p class="mt-3 sm:mt-4 text-gray-400 text-xs sm:text-base leading-relaxed">
-                    I work with Python, C++, JavaScript, SQL, FastAPI, LangChain, FAISS, MCP servers, and Groq/HuggingFace workflows alongside React.js, Next.js, Node.js, Express.js, MySQL, MongoDB, and Supabase.
-                </p>
-            </details>
-            <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
-                <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
-                    <span>How can I reach you directly?</span>
-                    <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
-                </summary>
-                <p class="mt-3 sm:mt-4 text-gray-400 text-xs sm:text-base leading-relaxed">
-                    Use the contact form below, email <strong class="text-cyan-300 break-all">rohith29806@gmail.com</strong>, or connect via LinkedIn and GitHub.
-                </p>
-            </details>
-        </div>
-    </section>
+                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
+                    <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
+                        <span>How much do you charge for a website, chatbot, or automation project?</span>
+                        <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
+                    </summary>
+                    <p class="mt-3 sm:mt-4 text-gray-400 text-xs sm:text-base leading-relaxed">
+                        It depends upon complexity. Pricing is shaped by scope and features, whether you need a clean website, a custom RAG/AI chatbot, or an automation workflow, how many data sources or third-party APIs/databases need to be connected, and how tight the deadline is. Once you share what you want built, I give you a clear, upfront quote matched to that exact scope with no hidden add-ons.
+                    </p>
+                </details>
 
-    <!-- Contact Section & Message Box -->
-    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto">
-        <div class="text-center mb-10 sm:mb-16">
-            <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Get in Touch</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold">Send a Message</h2>
-        </div>
-        <div class="glass-card p-5 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl">
-            <form action="https://api.web3forms.com/submit" method="POST" id="contact-form" class="space-y-4 sm:space-y-6">
-                <input type="hidden" name="access_key" value="c4cabda2-0d13-461d-b718-b50ced942390">
-                <input type="hidden" name="subject" value="New Portfolio Contact Message from Rohith S Portfolio">
-                <input type="hidden" name="from_name" value="Portfolio Contact Form">
+                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
+                    <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
+                        <span>How long does it take to build a website or custom AI chatbot?</span>
+                        <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
+                    </summary>
+                    <p class="mt-3 sm:mt-4 text-gray-400 text-xs sm:text-base leading-relaxed">
+                        Typically around 5 to 14 days for a focused v1—such as a responsive website, a document-backed chatbot, or a core automation workflow—and 2 to 4 weeks for more complex full-stack apps or multi-step AI systems. The exact timeline depends on scope, how quickly documents or API access are shared, and revision rounds, starting with a working core build early so you can test and give feedback.
+                    </p>
+                </details>
+            </div>
+        </section>
 
-                <div>
-                    <label class="block text-xs sm:text-sm font-semibold text-gray-300 mb-2">Your Name</label>
-                    <input type="text" name="name" required class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-gray-900/80 border border-gray-800 text-sm sm:text-base text-white focus:border-cyan-400 focus:outline-none transition-colors" placeholder="Enter your name">
-                </div>
-                <div>
-                    <label class="block text-xs sm:text-sm font-semibold text-gray-300 mb-2">Your Email</label>
-                    <input type="email" name="email" required class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-gray-900/80 border border-gray-800 text-sm sm:text-base text-white focus:border-cyan-400 focus:outline-none transition-colors" placeholder="Enter your email">
-                </div>
-                <div>
-                    <label class="block text-xs sm:text-sm font-semibold text-gray-300 mb-2">Your Question / Message</label>
-                    <textarea name="message" rows="4" required class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-gray-900/80 border border-gray-800 text-sm sm:text-base text-white focus:border-cyan-400 focus:outline-none transition-colors" placeholder="Type your question or message here..."></textarea>
-                </div>
-                <button type="submit" class="w-full py-3.5 sm:py-4 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 text-gray-950 text-sm sm:text-base font-extrabold hover:opacity-90 transition-opacity shadow-lg shadow-cyan-500/20">
-                    Send Message Directly to Email
-                </button>
-            </form>
-        </div>
-    </section>
+        <!-- Contact Section & Message Box -->
+        <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto">
+            <div class="text-center mb-10 sm:mb-16">
+                <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Get in Touch</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Send a Message</h2>
+            </div>
+            <div class="glass-card p-5 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl">
+                <form action="https://api.web3forms.com/submit" method="POST" id="contact-form" class="space-y-4 sm:space-y-6">
+                    <input type="hidden" name="access_key" value="c4cabda2-0d13-461d-b718-b50ced942390">
+                    <input type="hidden" name="subject" value="New Portfolio Contact Message from Rohith S Portfolio">
+                    <input type="hidden" name="from_name" value="Portfolio Contact Form">
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-semibold text-gray-300 mb-2">Your Name</label>
+                        <input type="text" name="name" required class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-gray-900/80 border border-gray-800 text-sm sm:text-base text-white focus:border-cyan-400 focus:outline-none transition-colors" placeholder="Enter your name">
+                    </div>
+                    <div>
+                        <label class="block text-xs sm:text-sm font-semibold text-gray-300 mb-2">Your Email</label>
+                        <input type="email" name="email" required class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-gray-900/80 border border-gray-800 text-sm sm:text-base text-white focus:border-cyan-400 focus:outline-none transition-colors" placeholder="Enter your email">
+                    </div>
+                    <div>
+                        <label class="block text-xs sm:text-sm font-semibold text-gray-300 mb-2">Your Question / Message</label>
+                        <textarea name="message" rows="4" required class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-gray-900/80 border border-gray-800 text-sm sm:text-base text-white focus:border-cyan-400 focus:outline-none transition-colors" placeholder="Type your question or message here..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 sm:py-4 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 text-gray-950 text-sm sm:text-base font-extrabold hover:opacity-90 transition-opacity shadow-lg shadow-cyan-500/20">
+                        Send Message Directly to Email
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="py-10 sm:py-12 px-4 border-t border-gray-800/50 text-center text-gray-500 text-xs sm:text-sm">
@@ -394,61 +407,85 @@
         }
 
         // Three.js 3D Interactive Particle & Torus Background
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        document.getElementById('canvas-container').appendChild(renderer.domElement);
+        const canvasContainer = document.getElementById('canvas-container');
+        if (typeof THREE !== 'undefined' && canvasContainer) {
+            try {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                canvasContainer.appendChild(renderer.domElement);
 
-        // Torus Knot Wireframe
-        const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
-        const material = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.12 });
-        const torusKnot = new THREE.Mesh(geometry, material);
-        scene.add(torusKnot);
+                // Torus Knot Wireframe
+                const geometry = new THREE.TorusKnotGeometry(10.5, 3.2, 120, 18);
+                const material = new THREE.MeshBasicMaterial({
+                    color: 0x38bdf8,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.25
+                });
+                const torusKnot = new THREE.Mesh(geometry, material);
+                scene.add(torusKnot);
 
-        // Particle Field
-        const particlesGeometry = new THREE.BufferGeometry();
-        const particlesCount = 1200;
-        const posArray = new Float32Array(particlesCount * 3);
-        for (let i = 0; i < particlesCount * 3; i++) {
-            posArray[i] = (Math.random() - 0.5) * 60;
+                // Particle Field
+                const particlesGeometry = new THREE.BufferGeometry();
+                const particlesCount = 1500;
+                const posArray = new Float32Array(particlesCount * 3);
+                for (let i = 0; i < particlesCount * 3; i++) {
+                    posArray[i] = (Math.random() - 0.5) * 65;
+                }
+                particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                const particlesMaterial = new THREE.PointsMaterial({
+                    size: 0.14,
+                    color: 0x818cf8,
+                    transparent: true,
+                    opacity: 0.75
+                });
+                const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+                scene.add(particlesMesh);
+
+                camera.position.z = 24;
+
+                // Mouse & Touch Move Reaction
+                let mouseX = 0, mouseY = 0;
+                window.addEventListener('mousemove', (event) => {
+                    mouseX = (event.clientX / window.innerWidth) - 0.5;
+                    mouseY = (event.clientY / window.innerHeight) - 0.5;
+                }, { passive: true });
+
+                window.addEventListener('touchmove', (event) => {
+                    if (event.touches.length > 0) {
+                        mouseX = (event.touches[0].clientX / window.innerWidth) - 0.5;
+                        mouseY = (event.touches[0].clientY / window.innerHeight) - 0.5;
+                    }
+                }, { passive: true });
+
+                // Animation Loop
+                function animate() {
+                    requestAnimationFrame(animate);
+                    torusKnot.rotation.x += 0.0025;
+                    torusKnot.rotation.y += 0.0035;
+                    particlesMesh.rotation.y -= 0.0012;
+
+                    camera.position.x += (mouseX * 5 - camera.position.x) * 0.05;
+                    camera.position.y += (-mouseY * 5 - camera.position.y) * 0.05;
+                    camera.lookAt(scene.position);
+
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+                // Window Resize
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+            } catch (webglErr) {
+                console.warn('3D WebGL background fallback:', webglErr);
+            }
         }
-        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-        const particlesMaterial = new THREE.PointsMaterial({ size: 0.08, color: 0x818cf8, transparent: true, opacity: 0.5 });
-        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-        scene.add(particlesMesh);
-
-        camera.position.z = 25;
-
-        // Mouse & Touch Move Reaction
-        let mouseX = 0, mouseY = 0;
-        window.addEventListener('mousemove', (event) => {
-            mouseX = (event.clientX / window.innerWidth) - 0.5;
-            mouseY = (event.clientY / window.innerHeight) - 0.5;
-        });
-
-        // Animation Loop
-        function animate() {
-            requestAnimationFrame(animate);
-            torusKnot.rotation.x += 0.002;
-            torusKnot.rotation.y += 0.003;
-            particlesMesh.rotation.y -= 0.001;
-
-            camera.position.x += (mouseX * 4 - camera.position.x) * 0.05;
-            camera.position.y += (-mouseY * 4 - camera.position.y) * 0.05;
-            camera.lookAt(scene.position);
-
-            renderer.render(scene, camera);
-        }
-        animate();
-
-        // Window Resize
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
 
         // Projects with Exact GitHub & Demo Links from Resume
         const resumeProjects = [
