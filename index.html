@@ -41,6 +41,27 @@
             pointer-events: none;
             background-color: #030712;
         }
+        /* Cursor Spotlight Light */
+        #cursor-spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 440px;
+            height: 440px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 5;
+            transform: translate3d(-50%, -50%, 0);
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(129, 140, 248, 0.08) 38%, rgba(3, 7, 18, 0) 72%);
+            filter: blur(12px);
+            transition: opacity 0.25s ease;
+            opacity: 0;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            body:hover #cursor-spotlight {
+                opacity: 1;
+            }
+        }
         main, section, footer {
             position: relative;
             z-index: 10;
@@ -61,6 +82,42 @@
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll-Up Reveal Animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Running Tech Stack Marquee */
+        @keyframes marqueeScroll {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+        .marquee-wrapper {
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 24s linear infinite;
+            will-change: transform;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
         }
 
         /* Glowing Accent Styles */
@@ -92,12 +149,29 @@
             box-shadow: 0 0 60px rgba(56, 189, 248, 0.9), 0 0 90px rgba(129, 140, 248, 0.6);
             transform: scale(1.03) translateY(-4px);
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-up {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .marquee-track {
+                animation: none;
+            }
+            #cursor-spotlight {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body class="selection:bg-cyan-500 selection:text-black">
 
     <!-- 3D Three.js Background Canvas -->
     <div id="canvas-container"></div>
+
+    <!-- Cursor Follower Light -->
+    <div id="cursor-spotlight" aria-hidden="true"></div>
 
     <!-- Navigation Bar -->
     <header class="fixed top-0 left-0 w-full z-50 bg-gray-950/75 backdrop-blur-md border-b border-gray-800/50">
@@ -153,7 +227,7 @@
                 </p>
 
                 <!-- Hero Action Buttons & Social Links -->
-                <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-none mx-auto">
+                <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-none mx-auto mb-10">
                     <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 sm:px-8 sm:py-4 rounded-full bg-cyan-500 text-gray-950 font-bold hover:bg-cyan-400 transition-all shadow-xl shadow-cyan-500/25 text-center">
                         Explore Projects
                     </a>
@@ -174,11 +248,39 @@
                         </a>
                     </div>
                 </div>
+
+                <!-- Running Tech Stack Marquee -->
+                <div class="w-full max-w-4xl marquee-wrapper py-2">
+                    <div class="marquee-track flex items-center gap-3">
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap">Python</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-indigo-300 border border-indigo-500/25 whitespace-nowrap">FastAPI</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap">LangChain</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-purple-300 border border-purple-500/25 whitespace-nowrap">FAISS</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap">RAG</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-indigo-300 border border-indigo-500/25 whitespace-nowrap">MCP Servers</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap">React</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-indigo-300 border border-indigo-500/25 whitespace-nowrap">Node.js</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-purple-300 border border-purple-500/25 whitespace-nowrap">Supabase</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap">SQL</span>
+
+                        <!-- Duplicate set for seamless loop -->
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap" aria-hidden="true">Python</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-indigo-300 border border-indigo-500/25 whitespace-nowrap" aria-hidden="true">FastAPI</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap" aria-hidden="true">LangChain</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-purple-300 border border-purple-500/25 whitespace-nowrap" aria-hidden="true">FAISS</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap" aria-hidden="true">RAG</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-indigo-300 border border-indigo-500/25 whitespace-nowrap" aria-hidden="true">MCP Servers</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap" aria-hidden="true">React</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-indigo-300 border border-indigo-500/25 whitespace-nowrap" aria-hidden="true">Node.js</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-purple-300 border border-purple-500/25 whitespace-nowrap" aria-hidden="true">Supabase</span>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900/80 text-cyan-300 border border-cyan-500/25 whitespace-nowrap" aria-hidden="true">SQL</span>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- About Section -->
-        <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto reveal-up">
             <div class="text-center mb-10 sm:mb-16">
                 <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Get To Know Me</p>
                 <h2 class="text-3xl sm:text-4xl font-extrabold">About Me</h2>
@@ -218,14 +320,14 @@
         </section>
 
         <!-- Work Experience & Education -->
-        <section id="experience" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <section id="experience" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto reveal-up">
             <div class="text-center mb-10 sm:mb-16">
                 <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Career &amp; Academics</p>
                 <h2 class="text-3xl sm:text-4xl font-extrabold">Internships &amp; Education</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                 <!-- Internship 1: Illuminati Fragrances -->
-                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-between" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-between reveal-up" data-tilt data-tilt-max="5" data-tilt-speed="400">
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <div class="text-cyan-400 text-2xl sm:text-3xl"><i class="fa-solid fa-robot"></i></div>
@@ -244,7 +346,7 @@
                 </div>
 
                 <!-- Internship 2: Thiranex EduTech LLP -->
-                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-between" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-between reveal-up" data-tilt data-tilt-max="5" data-tilt-speed="400">
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <div class="text-indigo-400 text-2xl sm:text-3xl"><i class="fa-solid fa-layer-group"></i></div>
@@ -263,7 +365,7 @@
                 </div>
 
                 <!-- Internship 3: CodSoft -->
-                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl reveal-up" data-tilt data-tilt-max="5" data-tilt-speed="400">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div class="text-cyan-400 text-2xl sm:text-3xl"><i class="fa-solid fa-code"></i></div>
                         <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">July 2025 – August 2025</span>
@@ -277,7 +379,7 @@
                 </div>
 
                 <!-- Education: Rajalakshmi Institute of Technology -->
-                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl reveal-up" data-tilt data-tilt-max="5" data-tilt-speed="400">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div class="text-purple-400 text-2xl sm:text-3xl"><i class="fa-solid fa-graduation-cap"></i></div>
                         <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/20">2024 – 2028</span>
@@ -292,7 +394,7 @@
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto reveal-up">
             <div class="text-center mb-10 sm:mb-16">
                 <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Portfolio</p>
                 <h2 class="text-3xl sm:text-4xl font-extrabold">Projects</h2>
@@ -305,13 +407,13 @@
         </section>
 
         <!-- FAQ / Interactive Question Box -->
-        <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto">
+        <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto reveal-up">
             <div class="text-center mb-10 sm:mb-16">
                 <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Inquiries</p>
                 <h2 class="text-3xl sm:text-4xl font-extrabold">Frequently Asked Questions</h2>
             </div>
             <div class="space-y-4">
-                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
+                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group reveal-up">
                     <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
                         <span>Can you build a custom chatbot (like a support bot or document/PDF assistant) for my business or website?</span>
                         <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
@@ -321,7 +423,7 @@
                     </p>
                 </details>
 
-                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
+                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group reveal-up">
                     <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
                         <span>How much do you charge for a website, chatbot, or automation project?</span>
                         <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
@@ -331,7 +433,7 @@
                     </p>
                 </details>
 
-                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
+                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group reveal-up">
                     <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
                         <span>How long does it take to build a website or custom AI chatbot?</span>
                         <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
@@ -341,7 +443,7 @@
                     </p>
                 </details>
 
-                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group">
+                <details class="glass-card p-5 sm:p-6 rounded-2xl cursor-pointer group reveal-up">
                     <summary class="font-bold text-sm sm:text-lg text-white flex justify-between items-center gap-3 list-none">
                         <span>Will you help deploy it and handle revisions or post-launch support?</span>
                         <span class="text-cyan-400 group-open:rotate-180 transition-transform shrink-0">↓</span>
@@ -354,7 +456,7 @@
         </section>
 
         <!-- Contact Section & Message Box -->
-        <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto">
+        <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto reveal-up">
             <div class="text-center mb-10 sm:mb-16">
                 <p class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">Get in Touch</p>
                 <h2 class="text-3xl sm:text-4xl font-extrabold">Send a Message</h2>
@@ -390,8 +492,67 @@
         <p>Copyright © 2026 Rohith S. All Rights Reserved.</p>
     </footer>
 
-    <!-- Three.js 3D Background, Mobile Menu & Project Rendering Scripts -->
+    <!-- Three.js 3D Background, Cursor Light, Scroll Reveal, Mobile Menu & Project Rendering Scripts -->
     <script>
+        // Cursor Follower Light
+        const cursorSpotlight = document.getElementById('cursor-spotlight');
+        if (cursorSpotlight) {
+            let spotX = window.innerWidth / 2;
+            let spotY = window.innerHeight / 2;
+            let targetX = spotX;
+            let targetY = spotY;
+            let spotActive = false;
+
+            window.addEventListener('pointermove', (e) => {
+                targetX = e.clientX;
+                targetY = e.clientY;
+                if (!spotActive) {
+                    spotX = targetX;
+                    spotY = targetY;
+                    spotActive = true;
+                }
+                cursorSpotlight.style.opacity = '1';
+            }, { passive: true });
+
+            window.addEventListener('pointerleave', () => {
+                cursorSpotlight.style.opacity = '0';
+            });
+
+            function updateSpotlight() {
+                spotX += (targetX - spotX) * 0.16;
+                spotY += (targetY - spotY) * 0.16;
+                cursorSpotlight.style.transform = `translate3d(${spotX}px, ${spotY}px, 0) translate(-50%, -50%)`;
+                requestAnimationFrame(updateSpotlight);
+            }
+            updateSpotlight();
+        }
+
+        // Scroll-Up Reveal Observer
+        function observeRevealElements() {
+            const revealEls = document.querySelectorAll('.reveal-up');
+            if (!('IntersectionObserver' in window)) {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            revealEls.forEach(el => {
+                if (!el.classList.contains('is-visible')) {
+                    observer.observe(el);
+                }
+            });
+        }
+
         // Mobile Navigation Drawer Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -560,7 +721,7 @@
             container.innerHTML = '';
             projects.forEach(project => {
                 const card = document.createElement('div');
-                card.className = 'glass-card p-5 sm:p-6 rounded-2xl sm:rounded-3xl flex flex-col justify-between group';
+                card.className = 'glass-card p-5 sm:p-6 rounded-2xl sm:rounded-3xl flex flex-col justify-between group reveal-up';
                 card.setAttribute('data-tilt', '');
                 card.setAttribute('data-tilt-max', '8');
                 card.setAttribute('data-tilt-speed', '400');
@@ -598,6 +759,7 @@
             if (typeof VanillaTilt !== 'undefined') {
                 VanillaTilt.init(document.querySelectorAll("[data-tilt]"));
             }
+            observeRevealElements();
         }
 
         async function fetchProjects() {
@@ -611,6 +773,7 @@
             }
         }
 
+        observeRevealElements();
         fetchProjects();
     </script>
 </body>
